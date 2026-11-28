@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO MCP 是什么？用 AI 做 SEO 的完整指南（2026，中文版）</title>
+<meta name="description" content="SEO MCP 是什么？MCP 如何让 Claude、Cursor 直接查询收录、做 SEO 诊断？本文用中文讲清 MCP 原理、SEO MCP 能做什么，以及如何接入中文站长的百度收录查询工具。">
+<meta name="keywords" content="SEO MCP,SEO MCP是什么,MCP是什么,AI SEO工具,Claude SEO,百度收录查询,MCP Server">
+<link rel="canonical" href="https://3117666732.github.io/seo-mcp-cn/blog/seo-mcp-shi-shen-me.html">
+<style>
+:root{--bg:#0b0f19;--card:#141a2a;--line:#232c42;--txt:#e8edf7;--sub:#9aa7c2;--accent:#4f8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header a{color:var(--accent);text-decoration:none;font-size:14px}
+article{padding:40px 0 80px}
+h1{font-size:34px;line-height:1.35;letter-spacing:-.5px;margin-bottom:16px}
+.meta{color:var(--sub);font-size:13px;margin-bottom:36px}
+h2{font-size:23px;margin:40px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 10px;color:var(--accent)}
+p{color:#c9d4e8;margin-bottom:16px}
+ul,ol{margin:0 0 16px 22px;color:#c9d4e8}li{margin-bottom:8px}
+code{background:#141a2a;color:#22d3a7;padding:2px 6px;border-radius:4px;font-size:13px}
+pre{background:#080c16;border:1px solid var(--line);border-radius:10px;padding:18px;overflow-x:auto;font-size:13px;color:#c7d3ea;margin:18px 0}
+.tip{background:rgba(79,140,255,.08);border-left:3px solid var(--accent);padding:16px 20px;border-radius:8px;margin:20px 0;color:#c9d4e8}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;text-align:center}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../">← SEO MCP 中文版</a></div></header>
+<div class="wrap"><article>
+<h1>SEO MCP 是什么？用 AI 做 SEO 的完整指南（2026 中文版）</h1>
+<div class="meta">概念科普 · 约 6 分钟 · 附接入方法</div>
+
+<p>如果你在用 Claude、Cursor 这类 AI 工具做 SEO，一定听说过 MCP。但 <b>SEO MCP 到底是什么？它能帮你做什么？</b> 这篇用中文一次讲清。</p>
+
+<h2>先搞懂：MCP 是什么？</h2>
+<p>MCP（Model Context Protocol，模型上下文协议）是 Anthropic 提出的一个开放标准，作用是<b>让 AI 能调用外部工具</b>。</p>
+<p>打个比方：没有 MCP 的 AI 像一个聪明但被关在房间里的人——它知道很多知识，但查不了实时数据、动不了你的文件、访问不了外部服务。MCP 就是给这个房间开的一扇门，让 AI 能伸手出去用工具。</p>
+<ul>
+<li><b>MCP Server（服务端）</b>：提供具体能力的程序，比如"查收录""读文件""查数据库"。</li>
+<li><b>MCP Client（客户端）</b>：Claude Desktop、Cursor、Claude Code 这些 AI 工具，负责调用服务端。</li>
+</ul>
+
+<h2>SEO MCP 是什么？</h2>
+<p>SEO MCP 就是<b>专门提供 SEO 能力的 MCP Server</b>——接上之后，AI 直接具备了查收录、做诊断、看排名数据的能力，你不用再切出去手动操作。</p>
+<p>比如接好之后，你可以直接对 AI 说：</p>
+<pre>"帮我查一下 example.com 在百度的收录，并给一份 SEO 诊断"</pre>
+<p>AI 会自动调用对应工具，返回中文结果。整个过程在一句话里完成。</p>
+
+<h2>SEO MCP 能做什么？</h2>
+<p>市面上的 SEO MCP 工具，常见能力包括：</p>
+<ul>
+<li>查搜索引擎收录量、索引状态</li>
+<li>读取 Google Search Console 的排名、点击数据</li>
+<li>分析页面 SEO 问题、给出优化建议</li>
+<li>抓取网站元信息、技术诊断</li>
+</ul>
+<div class="tip"><b>中文站长的特殊痛点：</b>主流 SEO MCP 工具（Advanced GSC、GSC Wizard 等）几乎全部只做 Google，没有一家支持百度。可国内流量就靠百度——这就是中文原生工具的机会。</div>
+
+<h2>一个中文例子：seo-mcp-cn</h2>
+<p>以开源项目 <a href="https://github.com/3117666732/seo-mcp-cn">seo-mcp-cn</a> 为例，它补上了国际工具不做中文搜索的空白，提供三个能力：</p>
+<ul>
+<li><code>baidu_index</code>：查网站在百度的收录量估算</li>
+<li><code>seo_diagnose</code>：针对百度 + Google 双引擎的中文 SEO 诊断</li>
+<li><code>gsc_status</code>：检查 Google Search Console 接入状态</li>
+</ul>
+<p>接入只需三步：克隆、编译、在 MCP 配置里加一段。详细教程见<a href="../claude-mcp-seo.html">这篇 Claude / Cursor 配置指南</a>。</p>
+
+<h2>SEO MCP 值得用吗？</h2>
+<p>如果你已经在用 AI 辅助 SEO，答案是<b>值得</b>——它把"查数据 + 做诊断"从一堆手动操作变成一句话，效率提升明显。如果你还在纯手工做 SEO，MCP 是你把 AI 真正用进工作流的第一步。</p>
+<p>对中文站长来说，选工具时重点看两点：<b>是否支持百度</b>、<b>诊断建议是不是中文语境</b>。这两点，国际工具基本都不满足。</p>
+
+<h2>小结</h2>
+<p>MCP 是让 AI 用工具的协议，SEO MCP 是其中专做 SEO 的一类。它不神秘——本质就是一个能被 AI 调用的小程序。中文站长想要"查百度收录 + 中文诊断"，可以从 <a href="https://github.com/3117666732/seo-mcp-cn">seo-mcp-cn</a> 开始，开源、个人免费。</p>
+
+</article></div>
+<footer><div class="wrap">
+<p><a href="../">SEO MCP 中文版</a> · MIT + Commons Clause · 为中文站长而生</p>
+</div></footer>
+</body>
+</html>
