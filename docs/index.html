@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO MCP 中文版 - 让 AI 直接查百度收录、做中文 SEO 诊断</title>
+<meta name="description" content="面向中文站长的 SEO 数据 MCP 工具。让 Claude、Cursor 直接查询百度收录量、生成中文 SEO 诊断建议。全球少数支持百度收录查询的 MCP Server，开源免费。">
+<meta name="keywords" content="百度收录查询,SEO MCP,百度收录,MCP工具,中文SEO,Claude MCP,Cursor MCP,AI SEO">
+<meta property="og:title" content="SEO MCP 中文版 - 让 AI 直接查百度收录">
+<meta property="og:description" content="面向中文站长的 SEO 数据 MCP 工具，全球少数支持百度收录查询的 MCP Server。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://3117666732.github.io/seo-mcp-cn/">
+<style>
+:root{--bg:#0b0f19;--card:#141a2a;--line:#232c42;--txt:#e8edf7;--sub:#9aa7c2;--accent:#4f8cff;--accent2:#22d3a7;--warn:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.logo span{color:var(--accent)}
+a.btn-ghost{color:var(--sub);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:8px 16px;border-radius:8px}
+a.btn-ghost:hover{border-color:var(--accent);color:var(--txt)}
+.hero{padding:76px 0 60px;text-align:center}
+.tag{display:inline-block;font-size:13px;color:var(--accent2);border:1px solid rgba(34,211,167,.3);background:rgba(34,211,167,.06);padding:6px 14px;border-radius:100px;margin-bottom:26px}
+h1{font-size:44px;line-height:1.25;letter-spacing:-1px;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{font-size:18px;color:var(--sub);max-width:640px;margin:0 auto 34px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;display:inline-block}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 8px 30px rgba(79,140,255,.25)}
+.btn-p:hover{background:#3d7bf0}
+.btn-s{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.btn-s:hover{border-color:var(--accent)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;letter-spacing:-.5px;margin-bottom:12px;text-align:center}
+.sec-sub{text-align:center;color:var(--sub);margin-bottom:36px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card .ic{font-size:26px;margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:10px}
+.card p{color:var(--sub);font-size:14px}
+.card code{background:#0d1322;color:var(--accent2);padding:2px 7px;border-radius:5px;font-size:13px}
+.pain{background:var(--card);border-left:3px solid var(--warn);border-radius:10px;padding:22px 26px;margin-bottom:16px}
+.pain b{color:var(--warn)}
+pre{background:#080c16;border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto;font-size:13.5px;line-height:1.6;color:#c7d3ea;margin-top:18px}
+pre .k{color:var(--accent)}pre .s{color:var(--accent2)}pre .c{color:#5c6b8a}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:680px;margin:0 auto}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.plan.pro{border-color:var(--accent);box-shadow:0 8px 40px rgba(79,140,255,.12)}
+.plan .name{font-size:15px;color:var(--sub);margin-bottom:8px}
+.plan .price{font-size:34px;font-weight:700;margin-bottom:6px}
+.plan .price small{font-size:15px;color:var(--sub);font-weight:400}
+.plan ul{list-style:none;margin-top:18px}
+.plan li{padding:7px 0 7px 24px;position:relative;font-size:14px;color:var(--sub)}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--accent2);font-weight:700}
+footer{padding:40px 0;text-align:center;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){h1{font-size:32px}.sub{font-size:16px}.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo">SEO<span>MCP</span> 中文版</div>
+<a class="btn-ghost" href="https://github.com/3117666732/seo-mcp-cn">GitHub</a>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<div class="tag">开源免费 · 全球少数支持百度收录查询的 MCP</div>
+<h1>让 AI 直接帮你查<em>百度收录</em><br>做中文 SEO 诊断</h1>
+<p class="sub">国际上的 SEO MCP 工具全部只做 Google，没有一个碰中文搜索生态。这个工具中文原生、支持百度——接入 Claude / Cursor，一句话就能查收录、拿优化清单。</p>
+<div class="btns">
+<a class="btn btn-p" href="https://github.com/3117666732/seo-mcp-cn">在 GitHub 上获取 →</a>
+<a class="btn btn-s" href="#start">快速开始</a>
+</div>
+</div>
+
+<section>
+<h2>中文站长的真实痛点</h2>
+<p class="sec-sub">这些事，你是不是还在手动做？</p>
+<div class="pain"><b>痛点一：</b>查百度收录只能打开百度手动敲 <code style="background:#0d1322;padding:2px 6px;border-radius:4px">site:</code>，查完还得自己数、自己记，没法交给 AI 自动化。</div>
+<div class="pain"><b>痛点二：</b>主流 SEO 工具（Ahrefs、GSC MCP）全是 Google 视角，百度、中文搜索生态完全不管——可国内流量就靠百度。</div>
+<div class="pain"><b>痛点三：</b>想让 AI 帮你做 SEO，但它给出的建议是英文语境、Google 逻辑，落到中文站上根本不对路。</div>
+</section>
+
+<section>
+<h2>三个工具，一句话调用</h2>
+<p class="sec-sub">配置一次，直接在对话框里让 AI 帮你查</p>
+<div class="grid">
+<div class="card"><div class="ic">🔍</div><h3><code>baidu_index</code></h3><p>查网站在百度的收录量估算。国际工具都不做的中文搜索数据，一句话拿到。</p></div>
+<div class="card"><div class="ic">🩺</div><h3><code>seo_diagnose</code></h3><p>针对百度 + Google 双引擎的中文 SEO 诊断，给出带优先级的可执行优化清单。</p></div>
+<div class="card"><div class="ic">🔗</div><h3><code>gsc_status</code></h3><p>检查 Google Search Console 接入状态，说明免费版与订阅版的能力边界。</p></div>
+</div>
+</section>
+
+<section id="start">
+<h2>30 秒接入</h2>
+<p class="sec-sub">克隆后编译，在 MCP 配置里加一段</p>
+<pre><span class="c"># 1. 克隆并编译</span>
+git clone https://github.com/3117666732/seo-mcp-cn.git
+cd seo-mcp-cn &amp;&amp; npm install &amp;&amp; npm run build
+
+<span class="c"># 2. 在 Claude Desktop / Cursor 的 MCP 配置中加入：</span>
+{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"seo-mcp-cn"</span>: {
+      <span class="k">"command"</span>: <span class="s">"node"</span>,
+      <span class="k">"args"</span>: [<span class="s">"/你的路径/seo-mcp-cn/dist/index.js"</span>]
+    }
+  }
+}
+
+<span class="c"># 3. 然后直接对 AI 说：</span>
+<span class="s">"帮我查一下 example.com 在百度的收录情况"</span></pre>
+</section>
+
+<section>
+<h2>免费开源，进阶可选</h2>
+<p class="sec-sub">核心功能永久免费，需要精确数据再升级</p>
+<div class="plans">
+<div class="plan"><div class="name">开源核心</div><div class="price">¥0 <small>/ 永久</small></div>
+<ul><li>本地运行，数据自己掌握</li><li>百度收录量估算查询</li><li>中文 SEO 诊断</li><li>GSC 配置检查</li><li>MIT 开源协议</li></ul></div>
+<div class="plan pro"><div class="name">Pro 订阅</div><div class="price">¥49 <small>/ 月</small></div>
+<ul><li>托管 OAuth 一键授权</li><li>精确百度索引量（Token 直连）</li><li>历史趋势追踪</li><li>多站点管理</li><li>优先技术支持</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>写在最后</h2>
+<p class="sec-sub">关于百度收录查询的诚实说明</p>
+<div class="pain" style="border-left-color:var(--accent)">百度不开放官方收录量 API 给第三方，公开 <code>site:</code> 查询会触发安全验证（<b>已实测</b>）。这正是 Pro 版的价值：用户提供自己的百度搜索资源平台 Token，即可获得精确数据。免费版提供估算，够用；要精确，用 Pro。</div>
+</section>
+</div>
+
+<footer><div class="wrap">
+<p>由 <a href="https://github.com/3117666732/seo-mcp-cn">seo-mcp-cn</a> 构建 · MIT License · 为中文站长而生</p>
+<p style="margin-top:8px"><a href="../">返回项目</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给 Claude / Cursor 装一个 SEO 工具：MCP 配置全流程（中文站长版）</title>
+<meta name="description" content="手把手教你在 Claude Desktop、Cursor、Claude Code 中配置 MCP Server，让 AI 直接查询百度收录、做中文 SEO 诊断。附完整配置示例与常见错误排查。">
+<meta name="keywords" content="Claude MCP配置,Cursor MCP,MCP Server教程,Claude Desktop MCP,百度收录,SEO工具">
+<link rel="canonical" href="https://3117666732.github.io/seo-mcp-cn/blog/claude-mcp-seo.html">
+<style>
+:root{--bg:#0b0f19;--card:#141a2a;--line:#232c42;--txt:#e8edf7;--sub:#9aa7c2;--accent:#4f8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header a{color:var(--accent);text-decoration:none;font-size:14px}
+article{padding:40px 0 80px}
+h1{font-size:34px;line-height:1.35;letter-spacing:-.5px;margin-bottom:16px}
+.meta{color:var(--sub);font-size:13px;margin-bottom:36px}
+h2{font-size:23px;margin:40px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 10px;color:var(--accent)}
+p{color:#c9d4e8;margin-bottom:16px}
+ul,ol{margin:0 0 16px 22px;color:#c9d4e8}li{margin-bottom:8px}
+code{background:#141a2a;color:#22d3a7;padding:2px 6px;border-radius:4px;font-size:13px}
+pre{background:#080c16;border:1px solid var(--line);border-radius:10px;padding:18px;overflow-x:auto;font-size:13px;color:#c7d3ea;margin:18px 0}
+.tip{background:rgba(79,140,255,.08);border-left:3px solid var(--accent);padding:16px 20px;border-radius:8px;margin:20px 0;color:#c9d4e8}
+.warn{background:rgba(255,107,107,.08);border-left:3px solid #ff6b6b;padding:16px 20px;border-radius:8px;margin:20px 0;color:#c9d4e8}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;text-align:center}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../">← SEO MCP 中文版</a></div></header>
+<div class="wrap"><article>
+<h1>给 Claude / Cursor 装一个 SEO 工具：MCP 配置全流程（中文站长版）</h1>
+<div class="meta">实操教程 · 约 6 分钟 · 附完整配置</div>
+
+<p>MCP（Model Context Protocol）让 AI 能调用外部工具。配好之后，你不用再切出去手动查收录——<b>直接对 AI 说一句话，它就帮你查百度收录、出中文 SEO 诊断</b>。这篇手把手讲清三个主流客户端的配置方法。</p>
+
+<h2>第一步：准备 MCP Server</h2>
+<p>用一个开源 SEO MCP 工具举例，<a href="https://github.com/3117666732/seo-mcp-cn">seo-mcp-cn</a>——它补上了国际工具不做中文搜索的空白，支持百度收录查询。先克隆并编译：</p>
+<pre>git clone https://github.com/3117666732/seo-mcp-cn.git
+cd seo-mcp-cn
+npm install
+npm run build</pre>
+<p>编译后，入口文件是 <code>dist/index.js</code>。记住它的<b>绝对路径</b>，下面配置要用。</p>
+
+<h2>第二步：按你的客户端配置</h2>
+
+<h3>Claude Desktop</h3>
+<p>找到配置文件：</p>
+<ul><li>macOS：<code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li><li>Windows：<code>%APPDATA%\Claude\claude_desktop_config.json</code></li></ul>
+<pre>{
+  "mcpServers": {
+    "seo-mcp-cn": {
+      "command": "node",
+      "args": ["/你的绝对路径/seo-mcp-cn/dist/index.js"]
+    }
+  }
+}</pre>
+
+<h3>Cursor</h3>
+<p>打开 Cursor Settings → MCP → Add new global MCP server，编辑 <code>~/.cursor/mcp.json</code>，填入同样的配置。</p>
+
+<h3>Claude Code</h3>
+<p>在项目根目录执行一行命令：</p>
+<pre>claude mcp add seo-mcp-cn -- node /你的绝对路径/seo-mcp-cn/dist/index.js</pre>
+
+<h2>第三步：验证是否生效</h2>
+<p>重启客户端，然后试着对 AI 说：</p>
+<pre>"帮我查一下 example.com 在百度的收录情况，并给一份 SEO 诊断"</pre>
+<p>如果 AI 调用了 <code>baidu_index</code> 和 <code>seo_diagnose</code> 工具并返回中文结果，就配置成功了。</p>
+
+<div class="warn"><b>常见坑 1：</b>路径写错。MCP 配置里必须用<b>绝对路径</b>，不能用 <code>~/</code> 或相对路径——很多客户端不会展开 <code>~</code>。</div>
+<div class="warn"><b>常见坑 2：</b>忘记编译。没跑 <code>npm run build</code>，<code>dist/index.js</code> 不存在，客户端会报"找不到文件"。</div>
+<div class="tip"><b>常见坑 3：</b>改完配置要重启客户端。MCP 配置在启动时加载，不重启不会生效。</div>
+
+<h2>能做什么</h2>
+<p>配好之后，这个 MCP 给你三个能力：</p>
+<ul>
+<li><code>baidu_index</code>：查网站在百度的收录量估算</li>
+<li><code>seo_diagnose</code>：针对百度 + Google 双引擎的中文 SEO 诊断，带优先级的可执行清单</li>
+<li><code>gsc_status</code>：检查 Google Search Console 接入状态</li>
+</ul>
+<p>免费版用公开查询（收录量是估算；频繁查会触发百度安全验证）。要精确的官方索引量，可用自己的百度搜索资源平台 Token 直连，或用 Pro 订阅的托管方案。</p>
+
+<h2>小结</h2>
+<p>MCP 配置不难，核心就是"编译 + 绝对路径 + 重启"三件事。一旦配好，SEO 查询就从"手动切来切去"变成"一句话的事"。<a href="https://github.com/3117666732/seo-mcp-cn">seo-mcp-cn</a> 开源免费，MIT 协议，中文站长可以直接上手。</p>
+
+</article></div>
+<footer><div class="wrap">
+<p><a href="../">SEO MCP 中文版</a> · MIT License · 为中文站长而生</p>
+</div></footer>
+</body>
+</html>

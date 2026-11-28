@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>百度收录查询的 3 种方法（2026 最新）：手动、API 与 MCP 工具对比</title>
+<meta name="description" content="百度收录查询怎么做？本文对比手动 site: 查询、百度搜索资源平台 API、MCP 工具三种方法的优缺点，帮你选出最适合的方案。附 Claude/Cursor 实操。">
+<meta name="keywords" content="百度收录查询,百度收录,怎么查百度收录,site命令,百度搜索资源平台,SEO工具">
+<link rel="canonical" href="https://3117666732.github.io/seo-mcp-cn/blog/baidu-shoulu-chaxun.html">
+<style>
+:root{--bg:#0b0f19;--card:#141a2a;--line:#232c42;--txt:#e8edf7;--sub:#9aa7c2;--accent:#4f8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header a{color:var(--accent);text-decoration:none;font-size:14px}
+article{padding:40px 0 80px}
+h1{font-size:34px;line-height:1.35;letter-spacing:-.5px;margin-bottom:16px}
+.meta{color:var(--sub);font-size:13px;margin-bottom:36px}
+h2{font-size:23px;margin:40px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 10px;color:var(--accent)}
+p{color:#c9d4e8;margin-bottom:16px}
+ul,ol{margin:0 0 16px 22px;color:#c9d4e8}li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:11px 13px;text-align:left}
+th{background:var(--card);color:var(--txt)}
+td{color:var(--sub)}
+code{background:#141a2a;color:#22d3a7;padding:2px 6px;border-radius:4px;font-size:13px}
+pre{background:#080c16;border:1px solid var(--line);border-radius:10px;padding:18px;overflow-x:auto;font-size:13px;color:#c7d3ea;margin:18px 0}
+.tip{background:rgba(79,140,255,.08);border-left:3px solid var(--accent);padding:16px 20px;border-radius:8px;margin:20px 0;color:#c9d4e8}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;text-align:center}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../">← SEO MCP 中文版</a></div></header>
+<div class="wrap"><article>
+<h1>百度收录查询的 3 种方法（2026 最新）：手动、API 与 MCP 工具对比</h1>
+<div class="meta">站长必读 · 约 5 分钟 · 附实操命令</div>
+
+<p>做中文站，绕不开一个问题：<b>我的页面百度到底收录了多少？</b> 收录是流量的前提——没被收录，内容写得再好也拿不到搜索流量。本文把目前主流的 3 种百度收录查询方法摊开对比，帮你选对工具。</p>
+
+<h2>方法一：手动 site: 查询（零成本，但低效）</h2>
+<p>最原始也最广为人知的方法，直接在百度搜索框输入：</p>
+<pre>site:你的域名.com</pre>
+<p>百度会返回它认为相关的结果数，通常被当作"收录量估算"。</p>
+<h3>优点</h3><ul><li>完全免费，打开浏览器就能查</li><li>不需要任何工具或授权</li></ul>
+<h3>缺点</h3><ul><li><b>数字不精确</b>：这是估算，不是百度后台的真实索引量</li><li><b>频繁查询会触发安全验证</b>（验证码），我们实测确认</li><li>无法自动化，查一个站要手动操作一次</li><li>查完还得自己记录，没法交给程序或 AI 处理</li></ul>
+
+<h2>方法二：百度搜索资源平台（最准，但门槛高）</h2>
+<p>百度官方的「搜索资源平台」提供了索引量数据，这是<b>最权威</b>的来源。</p>
+<h3>优点</h3><ul><li>官方数据，精确可靠</li><li>能看到趋势变化、抓取异常等更多维度</li></ul>
+<h3>缺点</h3><ul><li>需要站长身份验证、站点归属验证</li><li>数据只在网页后台看，不开放给第三方 API 自由调用</li><li>想让 AI 或自己的程序读这个数据，几乎没有现成通道</li></ul>
+
+<h2>方法三：MCP 工具（让 AI 直接查，效率最高）</h2>
+<p>MCP（Model Context Protocol）是让 AI 调用外部工具的标准协议。有了 SEO MCP 工具，你可以<b>直接在 Claude / Cursor 对话框里说一句话</b>，让 AI 帮你查收录、做诊断：</p>
+<pre>"帮我查一下 example.com 在百度的收录情况，并给一份中文 SEO 诊断"</pre>
+<p>以开源的 <a href="https://github.com/3117666732/seo-mcp-cn">seo-mcp-cn</a> 为例，它专门补上了国际工具不做中文搜索的空白：</p>
+<ul><li><code>baidu_index</code>：查百度收录量估算</li><li><code>seo_diagnose</code>：针对百度 + Google 双引擎的中文 SEO 诊断</li><li><code>gsc_status</code>：检查 Google Search Console 接入状态</li></ul>
+<h3>优点</h3><ul><li>一句话调用，可自动化、可批量</li><li>诊断建议是中文语境、贴合百度逻辑</li><li>开源免费，本地运行，数据自己掌握</li></ul>
+<h3>缺点</h3><ul><li>免费版收录量是估算（受百度公开查询限制）</li><li>需要配置一次 MCP（约 30 秒）</li></ul>
+
+<div class="tip"><b>要精确数据怎么办？</b> 用你自己的百度搜索资源平台 Token 直连，就能拿到精确索引量。这也是 seo-mcp-cn Pro 订阅（¥49/月）提供的能力——托管授权 + Token 直连 + 历史趋势 + 多站点管理。</div>
+
+<h2>三种方法对比一览</h2>
+<table>
+<tr><th>方法</th><th>精确度</th><th>成本</th><th>可自动化</th><th>适合谁</th></tr>
+<tr><td>手动 site:</td><td>估算</td><td>免费</td><td>否</td><td>偶尔查一两次</td></tr>
+<tr><td>搜索资源平台</td><td>精确</td><td>免费</td><td>难</td><td>单个站点深度运营</td></tr>
+<tr><td>SEO MCP 工具</td><td>估算/精确可选</td><td>开源免费起</td><td>是</td><td>用 AI 工作流、多站点</td></tr>
+</table>
+
+<h2>结论</h2>
+<p>如果你只是偶尔查一下，手动 <code>site:</code> 够用；如果你要精确官方数据，用搜索资源平台；<b>如果你已经在用 AI 做 SEO，或者要管理多个站，MCP 工具是效率最高的选择</b>——它把"查收录 + 做诊断"变成一句话的事。</p>
+<p>想试试第三种方法，可以从开源项目 <a href="https://github.com/3117666732/seo-mcp-cn">seo-mcp-cn</a> 开始，克隆、编译、配置三步，30 秒接入 Claude / Cursor。</p>
+
+</article></div>
+<footer><div class="wrap">
+<p><a href="../">SEO MCP 中文版</a> · MIT License · 为中文站长而生</p>
+</div></footer>
+</body>
+</html>
