@@ -5,7 +5,7 @@
  * 差异化：国际 GSC MCP 工具（Advanced GSC、GSC Wizard 等 9+ 家）全部只做 Google，
  * 本工具是全球少数支持「百度收录查询」的 MCP Server，中文原生输出。
  *
- * 商业模式：开源核心（本文件，MIT）+ 订阅制云服务（托管 OAuth / 精确百度数据 / 历史趋势）
+ * 商业模式：开源核心（本文件，MIT + Commons Clause，禁止商业转售）+ 订阅制云服务（托管 OAuth / 精确百度数据 / 历史趋势）
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
